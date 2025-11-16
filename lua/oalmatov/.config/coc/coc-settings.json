@@ -1,0 +1,18 @@
+{
+  "coc.preferences.formatOnSaveFiletypes": [
+    "python",
+    "javascript",
+    "typescript",
+    "typescriptreact",
+    "javascriptreact",
+    "json",
+    "graphql",
+    "html",
+    "css",
+    "scss",
+    "markdown",
+    "yaml"
+  ],
+  "ruff.organizeImports": true,
+  "ruff.fixAll": true
+}
