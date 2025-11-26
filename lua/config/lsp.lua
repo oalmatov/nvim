@@ -2,8 +2,6 @@ local keymaps = require('config.keymaps')
 
 local M = {}
 
-vim.opt.signcolumn = 'no'
-
 local function on_attach(client, bufnr)
     if type(client) == 'table' and client.buf and not bufnr then
         bufnr = client.buf
@@ -16,7 +14,6 @@ local function on_attach(client, bufnr)
     keymaps.lsp(bufnr)
 
     vim.diagnostic.config({
-        virtual_text = true,
         float = { source = true },
     })
 
@@ -54,6 +51,11 @@ function M.setup()
                             },
                         },
                     },
+                })
+            end,
+            ruff = function()
+                lspconfig.ruff.setup({
+                    capabilities = capabilities,
                 })
             end,
         },
