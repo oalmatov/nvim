@@ -14,9 +14,10 @@ map('n', '<leader>j', '<C-w>j', { noremap = true, silent = true })
 map('n', '<leader>k', '<C-w>k', { noremap = true, silent = true })
 map('n', '<leader>l', '<C-w>l', { noremap = true, silent = true })
 
--- file explorers
 map('n', '<leader>e', ':Oil<CR>', { desc = 'Toggle Oil' })
-map('n', '<leader>t', ':Neotree toggle<CR>', { desc = 'Toggle neo-tree' })
+
+-- terminal
+map('n', '<leader>t', '<cmd>ToggleTerm direction=horizontal<CR>', { silent = true, desc = 'Toggle terminal' })
 
 -- misc
 map({ 'n', 'v' }, '<Esc><Esc>', vim.cmd.nohlsearch, { desc = 'Clear search highlight' })
