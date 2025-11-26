@@ -52,22 +52,6 @@ return {
         dependencies = { 'nvim-tree/nvim-web-devicons' },
     },
     {
-        'nvim-neo-tree/neo-tree.nvim',
-        branch = 'v3.x',
-        dependencies = {
-            'nvim-lua/plenary.nvim',
-            'nvim-tree/nvim-web-devicons',
-            'MunifTanjim/nui.nvim',
-        },
-        opts = {
-            filesystem = {
-                filtered_items = { visible = true },
-                follow_current_file = { enabled = true },
-                window = { position = 'right' },
-            },
-        },
-    },
-    {
         'epwalsh/obsidian.nvim',
         version = '*',
         lazy = true,
