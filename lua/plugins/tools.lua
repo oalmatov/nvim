@@ -1,20 +1,17 @@
 return {
     {
-        'nvim-telescope/telescope.nvim',
-        tag = '0.1.8',
-        dependencies = { 'nvim-lua/plenary.nvim' },
-        config = function()
-            local actions = require('telescope.actions')
-            require('telescope').setup({
-                defaults = {
-                    mappings = {
-                        i = {
-                            ['<esc>'] = actions.close,
-                        },
-                    },
-                },
-            })
-        end,
+        "ibhagwan/fzf-lua",
+        dependencies = { "nvim-tree/nvim-web-devicons" },
+        keys = {
+            { 'ff', function() require('fzf-lua').files() end, desc = 'Find files' },
+            { 'fg', function() require('fzf-lua').grep() end, desc = 'Live grep' },
+            { 'fb', function() require('fzf-lua').buffers() end, desc = 'Find buffers' },
+            { 'fd', function() require('fzf-lua').lsp_document_symbols() end, desc = 'Find document symbols' },
+            { 'gr', function() require('fzf-lua').lsp_references() end, desc = 'Find references' },
+            { 'gd', function() require('fzf-lua').lsp_definitions() end, desc = 'Find definitions' },
+            { 'gi', function() require('fzf-lua').lsp_implementations() end, desc = 'Find implementations' },
+            { 'go', function() require('fzf-lua').lsp_typedefs() end, desc = 'Find type definitions' },
+        },
     },
     {
         'windwp/nvim-autopairs',
