@@ -15,6 +15,7 @@ local function on_attach(client, bufnr)
 
     vim.diagnostic.config({
         float = { source = true },
+
     })
 
     vim.o.updatetime = 250
@@ -56,6 +57,13 @@ function M.setup()
             ruff = function()
                 lspconfig.ruff.setup({
                     capabilities = capabilities,
+                })
+            end,
+            vtsls = function()
+                lspconfig.vtsls.setup({
+                    capabilities = capabilities,
+                    on_attach = on_attach,
+                    root_dir = require('lspconfig').util.root_pattern('tsconfig.json', 'package.json'),
                 })
             end,
         },

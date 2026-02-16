@@ -4,7 +4,7 @@ return {
         dependencies = { "nvim-tree/nvim-web-devicons" },
         keys = {
             { 'ff', function() require('fzf-lua').files() end,                desc = 'Find files' },
-            { 'fg', function() require('fzf-lua').grep() end,                 desc = 'Live grep' },
+            { 'fg', function() require('fzf-lua').live_grep() end,            desc = 'Live grep' },
             { 'fb', function() require('fzf-lua').buffers() end,              desc = 'Find buffers' },
             { 'fd', function() require('fzf-lua').lsp_document_symbols() end, desc = 'Find document symbols' },
             { 'gr', function() require('fzf-lua').lsp_references() end,       desc = 'Find references' },
@@ -50,6 +50,16 @@ return {
             }
         },
         dependencies = { 'nvim-tree/nvim-web-devicons' },
+    },
+    {
+        "nvim-neo-tree/neo-tree.nvim",
+        branch = "v3.x",
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+            "MunifTanjim/nui.nvim",
+            "nvim-tree/nvim-web-devicons",
+        },
+        lazy = false,
     },
     {
         'epwalsh/obsidian.nvim',

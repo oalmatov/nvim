@@ -18,6 +18,4 @@ vim.opt.clipboard = "unnamedplus"
 vim.swapfile = false
 vim.opt.winborder = "rounded"
 vim.opt.signcolumn = "yes"
-vim.opt.textwidth = 120
-
-vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
+vim.opt.textwidth = 0

@@ -15,12 +15,10 @@ map('n', '<leader>k', '<C-w>k', { noremap = true, silent = true })
 map('n', '<leader>l', '<C-w>l', { noremap = true, silent = true })
 
 map('n', '<leader>e', ':Oil<CR>', { desc = 'Toggle Oil' })
-
--- terminal
-map('n', '<leader>t', '<cmd>ToggleTerm direction=horizontal<CR>', { silent = true, desc = 'Toggle terminal' })
+map('n', '<leader>t', ':Neotree toggle reveal reveal_force_cwd<CR>', { desc = 'Toggle Neotree' })
 
 -- misc
-map({ 'n', 'v' }, '<Esc><Esc>', vim.cmd.nohlsearch, { desc = 'Clear search highlight' })
+map({ 'n' }, '<Esc><Esc>', vim.cmd.nohlsearch, { desc = 'Clear search highlight' })
 
 -- lsp
 local M = {}
@@ -28,9 +26,9 @@ local M = {}
 function M.lsp(bufnr)
     local opts = { buffer = bufnr }
     map('n', 'K', vim.lsp.buf.hover, opts)
-    map('n', '<F12>', vim.lsp.buf.rename, opts)
-    map('n', '<F10>', function() vim.lsp.buf.format({ async = true }) end, opts)
+    map('n', 'gl', function() vim.lsp.buf.format({ async = true }) end, opts)
     map('n', 'g.', vim.lsp.buf.code_action, opts)
+    map('n', '<F12>', vim.lsp.buf.rename, opts)
 end
 
 return M
