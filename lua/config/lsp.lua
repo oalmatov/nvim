@@ -31,43 +31,45 @@ function M.setup()
     require('mason').setup({})
 
     local capabilities = require('cmp_nvim_lsp').default_capabilities()
-    local lspconfig = require('lspconfig')
 
-    require('mason-lspconfig').setup({
-        handlers = {
-            function(server_name)
-                lspconfig[server_name].setup({
-                    capabilities = capabilities,
-                    on_attach = on_attach,
-                })
-            end,
-            basedpyright = function()
-                lspconfig.basedpyright.setup({
-                    capabilities = capabilities,
-                    on_attach = on_attach,
-                    settings = {
-                        basedpyright = {
-                            analysis = {
-                                typeCheckingMode = 'basic',
-                            },
-                        },
-                    },
-                })
-            end,
-            ruff = function()
-                lspconfig.ruff.setup({
-                    capabilities = capabilities,
-                })
-            end,
-            vtsls = function()
-                lspconfig.vtsls.setup({
-                    capabilities = capabilities,
-                    on_attach = on_attach,
-                    root_dir = require('lspconfig').util.root_pattern('tsconfig.json', 'package.json'),
-                })
-            end,
+    -- Defaults merged into every server config. mason-lspconfig v2 removed the
+    -- `handlers` option, so per-server config now goes through vim.lsp.config
+    -- (Neovim 0.11+) and installed servers are auto-enabled by setup() below.
+    vim.lsp.config('*', {
+        capabilities = capabilities,
+        on_attach = on_attach,
+    })
+
+    vim.lsp.config('basedpyright', {
+        settings = {
+            basedpyright = {
+                analysis = {
+                    typeCheckingMode = 'basic',
+                },
+            },
         },
     })
+
+    -- ruff is diagnostics/format only; keymaps + hover come from basedpyright
+    vim.lsp.config('ruff', {
+        on_attach = function() end,
+    })
+
+    vim.lsp.config('html', {
+        settings = {
+            html = {
+                format = {
+                    indentInnerHtml = true,
+                },
+            },
+        },
+    })
+
+    vim.lsp.config('vtsls', {
+        root_markers = { 'tsconfig.json', 'package.json' },
+    })
+
+    require('mason-lspconfig').setup({})
 end
 
 return M
