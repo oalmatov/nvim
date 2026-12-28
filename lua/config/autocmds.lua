@@ -10,10 +10,25 @@ vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
     command = 'set tabstop=2 softtabstop=2 shiftwidth=2',
 })
 
--- markdown
-vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
-    pattern = { '*.md' },
-    command = 'set wrap textwidth=79 colorcolumn=80 conceallevel=2',
+-- markdown: keep paragraphs wrapped at 79 as they are edited. `comments` drops
+-- the default bullet entries so 'formatlistpat' handles them, which indents
+-- wrapped list items. `:setlocal textwidth=0` turns wrapping off for a buffer.
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = 'markdown',
+    command = 'setlocal wrap textwidth=79 comments=n:>',
+})
+
+vim.api.nvim_create_autocmd({ 'TextChanged', 'TextChangedI', 'InsertLeave' }, {
+    group = vim.api.nvim_create_augroup('markdown-reflow', { clear = true }),
+    pattern = '*.md',
+    callback = function(args)
+        -- Obsidian renders single newlines as line breaks by default
+        if vim.fs.root(args.buf, '.obsidian') then
+            return
+        end
+
+        require('config.markdown').reflow_last_change(args.buf)
+    end,
 })
 
 -- format on save
