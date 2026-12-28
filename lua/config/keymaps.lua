@@ -17,6 +17,9 @@ map('n', '<leader>l', '<C-w>l', { noremap = true, silent = true })
 map('n', '<leader>e', ':Oil<CR>', { desc = 'Toggle Oil' })
 map('n', '<leader>t', ':Neotree toggle reveal reveal_force_cwd<CR>', { desc = 'Toggle Neotree' })
 
+-- git
+map('n', '<leader>b', ':Git blame<CR>', { desc = 'Git blame' })
+
 -- misc
 map({ 'n' }, '<Esc><Esc>', vim.cmd.nohlsearch, { desc = 'Clear search highlight' })
 

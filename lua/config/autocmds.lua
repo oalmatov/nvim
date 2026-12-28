@@ -1,13 +1,13 @@
 -- c and rust files
 vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
     pattern = { '*.c', '*.rs' },
-    command = 'set syntax=c textwidth=79 colorcolumn=80',
+    command = 'set syntax=c textwidth=79',
 })
 
 -- frontend/react files
-vim.api.nvim_create_autocmd({ 'BufNewFile', 'BufRead' }, {
-    pattern = { '*.ts', '*.tsx', '*.js', '*.jsx', '*.json', '*.css', '*.html', '*.astro' },
-    command = 'set tabstop=2 softtabstop=2 shiftwidth=2',
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { 'typescript', 'typescriptreact', 'javascript', 'javascriptreact', 'json', 'css', 'html', 'astro' },
+    command = 'setlocal tabstop=2 softtabstop=2 shiftwidth=2',
 })
 
 -- markdown: keep paragraphs wrapped at 79 as they are edited. `comments` drops
@@ -38,6 +38,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.api.nvim_create_autocmd('BufWritePre', {
             buffer = args.buf,
             callback = function()
+                -- Skip LSP formatting for filetypes whose LSP formatter
+                -- diverges from a project's prettier config. Run prettier
+                -- (e.g. `pnpm format`) for these instead.
+                local skip_lsp_format = { html = true }
+                if skip_lsp_format[vim.bo[args.buf].filetype] then
+                    return
+                end
                 vim.lsp.buf.format({ async = false, id = args.data.client_id })
             end,
         })

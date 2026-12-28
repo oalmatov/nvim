@@ -60,6 +60,11 @@ return {
             "nvim-tree/nvim-web-devicons",
         },
         lazy = false,
+        opts = {
+            window = {
+                position = "left",
+            },
+        },
     },
     {
         'epwalsh/obsidian.nvim',

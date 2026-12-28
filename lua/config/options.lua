@@ -3,7 +3,6 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- options
-vim.opt.wrap = false
 vim.opt.relativenumber = true
 vim.opt.cursorline = true
 vim.opt.incsearch = true
@@ -15,7 +14,10 @@ vim.opt.shiftwidth = 4
 vim.opt.smartcase = true
 vim.opt.smartindent = true
 vim.opt.clipboard = "unnamedplus"
-vim.swapfile = false
+vim.opt.swapfile = false
 vim.opt.winborder = "rounded"
 vim.opt.signcolumn = "yes"
+vim.opt.statuscolumn = "%s%l   "
 vim.opt.textwidth = 0
+vim.opt.wrap = true
+vim.opt.linebreak = true
