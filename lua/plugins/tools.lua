@@ -52,48 +52,11 @@ return {
         dependencies = { 'nvim-tree/nvim-web-devicons' },
     },
     {
-        "nvim-neo-tree/neo-tree.nvim",
-        branch = "v3.x",
-        dependencies = {
-            "nvim-lua/plenary.nvim",
-            "MunifTanjim/nui.nvim",
-            "nvim-tree/nvim-web-devicons",
-        },
-        lazy = false,
-        opts = {
-            window = {
-                position = "left",
-            },
-        },
-    },
-    {
-        'epwalsh/obsidian.nvim',
-        version = '*',
-        lazy = true,
-        event = {
-            'BufReadPre /Users/oalmatov/Library/Mobile Documents/iCloud~md~obsidian/Documents/plan/*.md',
-        },
-        dependencies = { 'nvim-lua/plenary.nvim' },
-        opts = {
-            workspaces = {
-                {
-                    name = 'plan',
-                    path = '/Users/oalmatov/Library/Mobile Documents/iCloud~md~obsidian/Documents/plan',
-                },
-            },
-            ui = { enable = false },
-        },
-    },
-    {
-        'supermaven-inc/supermaven-nvim',
-        config = function()
-            require('supermaven-nvim').setup({
-                keymaps = {
-                    accept_suggestion = '<Right>',
-                    clear_suggestion = '<C-]>',
-                    accept_word = '<C-j>',
-                },
-            })
-        end,
+        -- writing blog posts, only on machines that have the blog
+        dir = '~/projects/neocities/nvim',
+        name = 'webmar',
+        main = 'webmar',
+        enabled = vim.fn.isdirectory(vim.fs.normalize('~/projects/neocities/nvim')) == 1,
+        opts = {},
     },
 }

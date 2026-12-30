@@ -1,11 +1,5 @@
 local map = vim.keymap.set
 
--- clipboard
-map('n', '<leader>y', '"+y', { noremap = true, silent = true, desc = 'Yank to clipboard' })
-map({ 'v', 'x' }, '<leader>y', '"+y', { noremap = true, silent = true, desc = 'Yank to clipboard' })
-map({ 'n', 'v', 'x' }, '<leader>yy', '"+yy', { noremap = true, silent = true, desc = 'Yank line to clipboard' })
-map({ 'n', 'v', 'x' }, '<leader>Y', '"+yy', { noremap = true, silent = true, desc = 'Yank line to clipboard' })
-
 -- window management
 map('n', '<leader>=', ':split<CR><C-w>j', { noremap = true, silent = true })
 map('n', '<leader>/', ':vsplit<CR><C-w>l', { noremap = true, silent = true })
@@ -15,7 +9,6 @@ map('n', '<leader>k', '<C-w>k', { noremap = true, silent = true })
 map('n', '<leader>l', '<C-w>l', { noremap = true, silent = true })
 
 map('n', '<leader>e', ':Oil<CR>', { desc = 'Toggle Oil' })
-map('n', '<leader>t', ':Neotree toggle reveal reveal_force_cwd<CR>', { desc = 'Toggle Neotree' })
 
 -- git
 map('n', '<leader>b', ':Git blame<CR>', { desc = 'Git blame' })

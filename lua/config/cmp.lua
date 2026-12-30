@@ -1,5 +1,4 @@
 local cmp = require('cmp')
-local luasnip = require('luasnip')
 
 local kind_icons = {
     Text = "󰉿",
@@ -35,7 +34,6 @@ function M.setup()
     cmp.setup({
         sources = {
             { name = 'nvim_lsp' },
-            { name = 'luasnip' },
             { name = 'buffer' },
             { name = 'path' },
         },
@@ -47,8 +45,8 @@ function M.setup()
             ['<Tab>'] = cmp.mapping(function(fallback)
                 if cmp.visible() then
                     cmp.select_next_item()
-                elseif luasnip.expand_or_jumpable() then
-                    luasnip.expand_or_jump()
+                elseif vim.snippet.active({ direction = 1 }) then
+                    vim.snippet.jump(1)
                 else
                     fallback()
                 end
@@ -56,8 +54,8 @@ function M.setup()
             ['<S-Tab>'] = cmp.mapping(function(fallback)
                 if cmp.visible() then
                     cmp.select_prev_item()
-                elseif luasnip.jumpable(-1) then
-                    luasnip.jump(-1)
+                elseif vim.snippet.active({ direction = -1 }) then
+                    vim.snippet.jump(-1)
                 else
                     fallback()
                 end
@@ -65,7 +63,7 @@ function M.setup()
         }),
         snippet = {
             expand = function(args)
-                luasnip.lsp_expand(args.body)
+                vim.snippet.expand(args.body)
             end,
         },
         formatting = {
@@ -74,7 +72,6 @@ function M.setup()
                 vim_item.kind = string.format('%s', kind_icons[vim_item.kind])
                 vim_item.menu = ({
                     nvim_lsp = '[LSP]',
-                    luasnip = '[Snippet]',
                     buffer = '[Buffer]',
                     path = '[Path]',
                 })[entry.source.name]
